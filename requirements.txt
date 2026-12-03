@@ -1,0 +1,4 @@
+python-snap7==3.7.0
+customtkinter==6.0.0
+pillow==13.0.0
+click==8.5.1

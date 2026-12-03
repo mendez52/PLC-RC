@@ -902,7 +902,7 @@ def encode_value(kind, raw, bit_text):
     raise ValueError("Choose a data type.")
 
 
-def styled_button(parent, icon_path, text, command=None, packed=True, rely=None):
+def styled_button(parent, icon_path, text, command=None):
     icon = load_photo(icon_path, (30, 30))
     button = ctk.CTkButton(
         parent,
@@ -911,7 +911,7 @@ def styled_button(parent, icon_path, text, command=None, packed=True, rely=None)
         width=145,
         height=100,
         fg_color="#ffffff",
-        hover_color="#ffffff",
+        hover_color="#e8e8e8",
         compound="top",
         anchor="center",
         corner_radius=5,
@@ -919,10 +919,7 @@ def styled_button(parent, icon_path, text, command=None, packed=True, rely=None)
         command=command,
         text_color="black",
     )
-    if packed:
-        button.pack(side="left", padx=12, pady=35)
-    else:
-        button.place(relx=0.80, rely=rely)
+    button.pack(side="left", padx=12, pady=35)
 
     def on_enter(_event):
         button.configure(fg_color="#1f1f1f", text_color="white")
@@ -982,10 +979,6 @@ def open_dashboard():
         logo_label._image = logo
     except Exception:
         pass
-
-    styled_button(app, "images/setting.png", "Setting", packed=False, rely=0.05)
-    styled_button(app, "images/smartphone.png", "Phone backup", packed=False, rely=0.25)
-    styled_button(app, "images/global-network.png", "PLC Communication", packed=False, rely=0.45)
 
 
 def connect_to_plc():
@@ -1076,7 +1069,7 @@ def build_login():
     set_icon(connectapp)
 
     try:
-        welcome = load_photo("images/welcomelogin.png", (250, 100))
+        welcome = load_photo("images/welcomelogin.PNG", (250, 100))
         welcome_label = ctk.CTkLabel(connectapp, image=welcome, text="")
         welcome_label.pack(pady=(24, 8))
         welcome_label._image = welcome
